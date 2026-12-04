@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CashFlow.API/CashFlow.API.csproj" />
+    <Project Path="src/CashFlow.Aplication/CashFlow.Aplication.csproj" />
+    <Project Path="src/CashFlow.Communication/CashFlow.Communication.csproj" />
+    <Project Path="src/CashFlow.Domain/CashFlow.Domain.csproj" />
+    <Project Path="src/CashFlow.Exception/CashFlow.Exception.csproj" Id="4565be21-79a0-443c-b5f9-6daf46796863" />
+    <Project Path="src/CashFlow.Infrastructure/CashFlow.Infrastructure.csproj" Id="063f9873-a53f-489f-9c45-a008b2a264e1" />
+  </Folder>
+  <Folder Name="/tests/" />
+</Solution>
