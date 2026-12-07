@@ -30,6 +30,13 @@ public class ExceptionFilter : IExceptionFilter
             context.HttpContext.Response.StatusCode = StatusCodes.Status400BadRequest;
             context.Result = new ObjectResult(errorResponse);
         }
+        else
+        {
+            var errorResponse = new ResponseErrorjson(context.Exception.Message);
+
+            context.HttpContext.Response.StatusCode = StatusCodes.Status400BadRequest;
+            context.Result = new ObjectResult(errorResponse);
+        }
     }
 
     private void ThrowUnknowError(ExceptionContext context)
