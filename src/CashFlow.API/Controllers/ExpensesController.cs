@@ -1,5 +1,7 @@
 ﻿using CashFlow.Aplication.UseCase.Expense.Register;
 using CashFlow.Communication.Request;
+using CashFlow.Communication.Response;
+using CashFlow.Exception.ExceptionsBase;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -18,13 +20,17 @@ public class ExpensesController : ControllerBase
 
             return Created(string.Empty, response);
         }
-        catch(ArgumentException ex)
+        catch(ErrorOnValidationException ex)
         {
-            return BadRequest(ex.Message);
+            var errorResponse = new ResponseErrorjson(ex.Errors);
+
+            return BadRequest(errorResponse);
         }
         catch
         {
-            return StatusCode(StatusCodes.Status500InternalServerError, "unknown error");
+            var errorResponse = new ResponseErrorjson("unknown error.");
+
+            return StatusCode(StatusCodes.Status500InternalServerError, errorResponse);
         }
     }
 }
