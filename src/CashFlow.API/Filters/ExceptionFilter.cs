@@ -1,4 +1,5 @@
 ﻿using CashFlow.Communication.Response;
+using CashFlow.Exception;
 using CashFlow.Exception.ExceptionsBase;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
@@ -28,20 +29,20 @@ public class ExceptionFilter : IExceptionFilter
             var errorResponse = new ResponseErrorjson(ex.Errors);
 
             context.HttpContext.Response.StatusCode = StatusCodes.Status400BadRequest;
-            context.Result = new ObjectResult(errorResponse);
+            context.Result = new BadRequestObjectResult(errorResponse);
         }
         else
         {
             var errorResponse = new ResponseErrorjson(context.Exception.Message);
 
             context.HttpContext.Response.StatusCode = StatusCodes.Status400BadRequest;
-            context.Result = new ObjectResult(errorResponse);
+            context.Result = new BadRequestObjectResult(errorResponse);
         }
     }
 
     private void ThrowUnknowError(ExceptionContext context)
     {
-        var errorResponse = new ResponseErrorjson("unknown error.");
+        var errorResponse = new ResponseErrorjson(ResourceErrorMessages.UNKNOWN_ERROR);
 
         context.HttpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
         context.Result = new ObjectResult(errorResponse);
