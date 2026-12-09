@@ -13,13 +13,15 @@ public class CultureMiddleware
 
     public async Task Invoke(HttpContext context)
     {
-        var culture = context.Request.Headers.AcceptLanguage.FirstOrDefault();
+        var supportedLagueages = CultureInfo.GetCultures(CultureTypes.AllCultures).ToList();
+
+        var requestCultures = context.Request.Headers.AcceptLanguage.FirstOrDefault();
 
         var cultureInfo = new CultureInfo("en");
 
-        if (!string.IsNullOrWhiteSpace(culture))
+        if (!string.IsNullOrWhiteSpace(requestCultures) && supportedLagueages.Exists(l => l.Name.Equals(requestCultures)))
         {
-            cultureInfo = new CultureInfo(culture);
+            cultureInfo = new CultureInfo(requestCultures);
         }
 
         CultureInfo.CurrentCulture = cultureInfo;
