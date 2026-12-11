@@ -7,5 +7,8 @@
     <Project Path="src/CashFlow.Exception/CashFlow.Exception.csproj" Id="4565be21-79a0-443c-b5f9-6daf46796863" />
     <Project Path="src/CashFlow.Infrastructure/CashFlow.Infrastructure.csproj" Id="063f9873-a53f-489f-9c45-a008b2a264e1" />
   </Folder>
-  <Folder Name="/tests/" />
+  <Folder Name="/tests/">
+    <Project Path="tests/CommonTestUtilities/CommonTestUtilities.csproj" Id="21e324c0-4321-4d2c-aba8-c8437137b655" />
+    <Project Path="tests/Validator.Tests/Validator.Tests.csproj" Id="9ac1921b-9d26-4ae5-b938-2b074767fa1d" />
+  </Folder>
 </Solution>
