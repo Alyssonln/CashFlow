@@ -1,6 +1,7 @@
 ﻿using CashFlow.Aplication.UseCase.Expense.Register;
 using CashFlow.Communication.Request;
 using CommonTestUtilities.Requests;
+using FluentAssertions;
 
 namespace Validator.Tests.Expenses.Register;
 
@@ -17,6 +18,6 @@ public class RegisterExpenseValidatorTests
         var result = validator.Validate(request);
 
         //Assert
-        Assert.True(result.IsValid);
+        result.IsValid.Should().BeTrue();
     }
 }   
