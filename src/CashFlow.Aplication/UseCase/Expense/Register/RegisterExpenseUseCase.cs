@@ -1,8 +1,7 @@
 ﻿using CashFlow.Communication.Request;
 using CashFlow.Communication.Response;
 using CashFlow.Exception.ExceptionsBase;
-using CashFlow.Infrastructure.DataAccess;
-using ExpenseEntity = CashFlow.Domain.Entities.Expense;
+using ExpenseEntity = CashFlow.Domain.Entities.ExpenseEntity;
 
 namespace CashFlow.Aplication.UseCase.Expense.Register;
 

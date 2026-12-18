@@ -2,7 +2,7 @@
 
 namespace CashFlow.Domain.Entities;
 
-public class Expense
+public class ExpenseEntity
 {
     public long Id { get; set; }
     public string Title { get; set; } = string.Empty;
